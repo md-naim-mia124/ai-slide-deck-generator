@@ -1,0 +1,16 @@
+# Virtual Environment
+deck/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Project Specific Cache
+.rag_cache/
+
+# Generated Output & Temp Files
+exports/
+
+# Environment Variables / Secrets
+.env

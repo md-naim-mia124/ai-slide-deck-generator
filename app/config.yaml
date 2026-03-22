@@ -1,0 +1,47 @@
+# app/config.yaml
+
+# === App defaults ===
+# Determines the source of generated images. Can be "ai", "stock", or "none"
+image_mode: ai            
+# Target URL for the external image generation API (e.g., Cloudflare tunnel URL)
+image_service_url: ""     
+# Authentication token for the image service payload
+auth_token: ""            
+
+template:
+  # Path to the base PPTX template (if any)
+  default_path: ""        
+  allow_upload: true
+
+slides:
+  ai:
+    # Default parameters for Stable Diffusion image generation
+    width: 1280
+    height: 720
+    guidance: 7.5
+    steps: 28
+    candidates: 3
+    rerank: true
+    upscale: true
+
+# === Retrieval / RAG ===
+retrieval:
+  topn_search: 3          # Maximum number of search result pages to fetch per query
+  k_chunks: 7             # Number of top text chunks retrieved per slide using FAISS
+  chunk_chars: 1000       # Character limit for splitting text into processable chunks
+  chunk_overlap: 150      # Overlap between consecutive chunks to preserve context
+  mmr_lambda: 0.5         # Maximal Marginal Relevance tuning parameter: 0 (max diversity) to 1 (max similarity)
+  min_relevance: 0.35     # Minimum similarity threshold for embedding acceptance
+  cache_dir: ".rag_cache" # Directory for persisting fetched pages and embeddings locally
+
+# Search engine fallback mechanism
+search:
+  engine: auto            # Options: "auto" | "serpapi" | "ddg"
+
+# === Ollama (local model) ===
+# Local LLM configuration for text generation tasks
+ollama:
+  base_url: "http://localhost:11434"
+  model: "llama3.1:8b-instruct-q4_K_M"
+  temperature: 0.2
+  num_predict: 512

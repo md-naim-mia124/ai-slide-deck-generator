@@ -1,0 +1,11 @@
+# requirements.txt
+streamlit
+requests
+Pillow
+trafilatura
+beautifulsoup4
+duckduckgo-search
+sentence-transformers
+faiss-cpu
+numpy
+python-pptx
